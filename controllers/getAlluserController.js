@@ -36,7 +36,7 @@ const uploadVideoImage = require("../middlewares/upload-video-image")
 const AWS = require('aws-sdk');
 
 AWS.config.update({
-  region: process.env.region//'1' // Set your desired AWS region
+  region: process.env.region
 });
 const getAlluserController = {
 
@@ -3236,11 +3236,11 @@ const getAlluserController = {
   },
 
   
-
-  async getUploadURL( path, contentType) {
+// 'gigiebucket'
+  async getUploadURL( path, contentType) { 
     const s3 = new AWS.S3();
     let putURL = await s3.getSignedUrlPromise('putObject', {
-      Bucket: 'gigiebucket',
+      Bucket: process.env.S3_BUCKET,
       Key: path,
       Expires: 120,
       ContentType: contentType
@@ -3254,31 +3254,6 @@ const getAlluserController = {
     let url = await getAlluserController.getUploadURL( req.body.path, req.body.content_type)
     res.send({ put_url: url })
   },
-
-  // async preAssignedUrl(req, res, next) {
-  //   const s3 = new AWS.S3();
-  //   const path = req.body.path;
-
-  //   const params = {
-  //     Bucket: 'gigiebucket',
-  //     Key: path,
-  //     Expires: 120, // Expiration time in seconds
-  //   };
-
-  //   s3.getSignedUrlPromise('putObject', params, (err, url) => {
-  //     if (err) {
-  //       res.status(500).json({error: 'Error creating presigned URL'});
-  //     } else {
-  //       res.status(200).json({url});
-  //     }
-  //   });
-
-  // },
-
-
-
-
-
 
 
 };
