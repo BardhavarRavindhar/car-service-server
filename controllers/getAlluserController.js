@@ -36,7 +36,7 @@ const uploadVideoImage = require("../middlewares/upload-video-image")
 const AWS = require('aws-sdk');
 
 AWS.config.update({
-  region: process.env.region
+  region: ""
 });
 const getAlluserController = {
 
@@ -3240,7 +3240,7 @@ const getAlluserController = {
   async getUploadURL( path, contentType) { 
     const s3 = new AWS.S3();
     let putURL = await s3.getSignedUrlPromise('putObject', {
-      Bucket: process.env.S3_BUCKET,
+      Bucket: "",
       Key: path,
       Expires: 120,
       ContentType: contentType
