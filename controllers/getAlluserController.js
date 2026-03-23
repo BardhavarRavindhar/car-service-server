@@ -36,7 +36,7 @@ const uploadVideoImage = require("../middlewares/upload-video-image")
 const AWS = require('aws-sdk');
 
 AWS.config.update({
-  region: process.env.region//'ap-south-1' // Set your desired AWS region
+  region: process.env.region//'1' // Set your desired AWS region
 });
 const getAlluserController = {
 
